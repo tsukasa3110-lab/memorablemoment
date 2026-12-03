@@ -403,6 +403,8 @@ export default function Home() {
               </p>
             </div>
           )}
+
+          <p className="note"><a className="link-btn" href="/articles">記事の一覧を見る</a></p>
         </div>
       </div>
     </div>

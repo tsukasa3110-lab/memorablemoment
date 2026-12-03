@@ -1,0 +1,406 @@
+/* =========================================================
+   記事の見た目（記事の部品一式 dojo-article-kit）
+   色・余白・文字の大きさは、app/globals.css の変数だけを使う（色や px を直に書かない）。
+   サイトの色に合わせるときは、下の「記事で使う色」の行だけを直す。
+   ========================================================= */
+
+.article-page {
+  /* 記事で使う色（サイトの変数から取る。サイトが別の名前の変数を使っていれば、ここだけ置き換える） */
+  /* このサイトはトップページで TONE = "indigo"（app/globals.css の [data-tone="indigo"]）を使っている。
+     記事のページにはその切り替えが届かないので、indigo と同じ値をここに写す。TONE を変えたら、ここも合わせて変える */
+  --article-text: #171B22;
+  --article-text-sub: #575E6B;
+  --article-line: #E2E5EC;
+  --article-surface: var(--surface);
+  --article-accent: #2C4A7C;
+  --article-accent-strong: #223C67;
+  --article-accent-weak: #E6EBF3;
+  --article-on-accent: var(--on-accent);
+  --article-point-bg: var(--warn-weak);
+  --article-point-line: var(--warn);
+  /* 蛍光ペンの帯（メインの色を薄く混ぜた色。文字の下半分に引く） */
+  --article-marker: color-mix(in srgb, var(--article-accent) 26%, transparent);
+
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--s6) var(--s4) var(--s12);
+  color: var(--article-text);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* ─── 現在地 ─── */
+.article-crumbs {
+  display: flex;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  color: var(--article-text-sub);
+}
+.article-crumbs a {
+  color: inherit;
+}
+
+/* ─── 題・日付 ─── */
+.article-header {
+  padding: var(--s8) 0 var(--s4);
+}
+.article-title {
+  margin: var(--s4) 0 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s6);
+  margin: var(--s4) 0 0;
+  padding-top: var(--s3);
+  border-top: 0.0625rem solid var(--article-line);
+  font-size: var(--t-xs);
+  color: var(--article-text-sub);
+}
+.article-meta div {
+  display: flex;
+  gap: var(--s1);
+}
+.article-meta dd {
+  margin: 0;
+}
+
+/* ─── 小さな札（この記事の結論・この記事でわかること） ─── */
+.article-label {
+  margin: 0;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  color: var(--article-accent-strong);
+  letter-spacing: 0.04em;
+}
+
+/* ─── 結論の囲み ─── */
+.article-conclusion {
+  margin-top: var(--s4);
+  padding: var(--s5) var(--s6);
+  border: 0.0625rem solid var(--article-accent);
+  border-radius: var(--radius);
+  background: var(--article-accent-weak);
+}
+.article-conclusion-text {
+  margin: var(--s2) 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.75;
+}
+
+/* ─── この記事でわかること ─── */
+.article-takeaways {
+  margin-top: var(--s8);
+}
+.article-takeaways ul {
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.article-takeaways li {
+  position: relative;
+  padding-left: 1.1em;
+  font-size: 0.9375rem;
+}
+.article-takeaways li + li {
+  margin-top: var(--s1);
+}
+.article-takeaways li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.75em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--article-accent);
+}
+
+/* ─── 目次 ─── */
+.article-toc {
+  margin-top: var(--s8);
+  padding: var(--s5) var(--s6);
+  border: 0.0625rem solid var(--article-line);
+  border-radius: var(--radius);
+  background: var(--article-surface);
+}
+.article-toc-title {
+  margin: 0 0 var(--s2);
+  font-weight: 700;
+  color: var(--article-text-sub);
+}
+.article-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-toc a {
+  display: flex;
+  gap: var(--s3);
+  padding: var(--s2) 0;
+  color: var(--article-text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.article-toc a:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.article-toc-no {
+  flex: none;
+  min-width: 1.6em;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--article-text-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 見出しごとの本文 ─── */
+.article-section {
+  margin-top: var(--s12);
+  scroll-margin-top: var(--s6);
+}
+.article-h2 {
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+  margin: 0 0 var(--s5);
+  padding-bottom: var(--s2);
+  border-bottom: 0.125rem solid var(--article-text);
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 700;
+}
+.article-h2-no {
+  flex: none;
+  font-size: 0.8em;
+  color: var(--article-text-sub);
+  font-variant-numeric: tabular-nums;
+}
+.article-p {
+  margin: var(--s4) 0 0;
+}
+.article-ul,
+.article-ol {
+  margin: var(--s4) 0 0;
+  padding-left: 1.4em;
+}
+.article-ul li + li,
+.article-ol li + li {
+  margin-top: var(--s2);
+}
+.article-ul li::marker {
+  color: var(--article-accent);
+}
+.article-ol li::marker {
+  font-weight: 700;
+  color: var(--article-text-sub);
+}
+
+/* ─── 強調（3つの役割。色だけに頼らず、太字・面・下線を使い分ける） ─── */
+/* ==大事な1文==：文字の下半分に引く蛍光ペンの帯と太字 */
+.article-marker {
+  padding: 0 0.1em;
+  background: linear-gradient(transparent 58%, var(--article-marker) 58%);
+  color: var(--article-text);
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* __読み落とすと困る注意__：太い下線と濃い色 */
+.article-caution {
+  color: var(--article-accent-strong);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: var(--article-accent);
+  text-decoration-thickness: 0.1875rem;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: auto;
+}
+/* **覚えてほしい言葉**：太字 */
+.article-term {
+  font-weight: 700;
+}
+
+/* ─── ポイントの囲み ─── */
+.article-point {
+  margin-top: var(--s6);
+  padding: var(--s4) var(--s5);
+  border: 0.0625rem solid var(--article-point-line);
+  border-radius: var(--radius);
+  background: var(--article-point-bg);
+}
+.article-point p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+.article-point .article-point-title {
+  margin-bottom: var(--s1);
+  font-weight: 700;
+  color: var(--article-point-line);
+}
+
+/* ─── 表（角の丸い枠と、表の題） ─── */
+.article-table {
+  margin: var(--s6) 0 0;
+  border: 0.0625rem solid var(--article-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--article-surface);
+}
+.article-table figcaption {
+  padding: var(--s3) var(--s4);
+  border-bottom: 0.0625rem solid var(--article-line);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--article-text-sub);
+}
+.article-table-scroll {
+  overflow-x: auto;
+}
+.article-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.article-table th,
+.article-table td {
+  padding: var(--s3) var(--s4);
+  text-align: left;
+  vertical-align: top;
+  border-top: 0.0625rem solid var(--article-line);
+}
+.article-table thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  font-size: var(--t-xs);
+  color: var(--article-text-sub);
+}
+.article-table tbody th {
+  min-width: 6em;
+  font-weight: 700;
+}
+
+/* ─── よくある質問 ─── */
+.article-faq {
+  margin: 0;
+}
+.article-faq-item {
+  padding: var(--s4) 0;
+  border-bottom: 0.0625rem solid var(--article-line);
+}
+.article-faq-item:first-child {
+  padding-top: 0;
+}
+.article-faq dt,
+.article-faq dd {
+  display: flex;
+  gap: var(--s3);
+  margin: 0;
+}
+.article-faq dt {
+  font-weight: 700;
+}
+.article-faq dd {
+  margin-top: var(--s2);
+  color: var(--article-text-sub);
+}
+.article-faq-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-top: 0.15em;
+  border-radius: 50%;
+  background: var(--article-text);
+  color: var(--article-surface);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.article-faq-mark.is-answer {
+  background: var(--article-accent);
+  color: var(--article-on-accent);
+}
+
+/* ─── ボタン（記事の最後に1つだけ） ─── */
+.article-cta {
+  margin-top: var(--s12);
+  padding: var(--s6);
+  border-radius: var(--radius);
+  background: var(--article-accent-weak);
+  text-align: center;
+}
+.article-cta-lead {
+  margin: 0;
+  font-weight: 700;
+}
+.article-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: var(--s4);
+  padding: 0 var(--s8);
+  border-radius: var(--radius);
+  background: var(--article-accent);
+  color: var(--article-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-cta-button:hover {
+  background: var(--article-accent-strong);
+}
+
+/* ─── 根拠（小さい字で1行） ─── */
+.article-basis {
+  margin: var(--s6) 0 0;
+  font-size: var(--t-xs);
+  color: var(--article-text-sub);
+}
+
+/* ─── 記事の一覧 ─── */
+.article-list {
+  margin: var(--s6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.article-list li + li {
+  margin-top: var(--s3);
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s5) var(--s6);
+  border: 0.0625rem solid var(--article-line);
+  border-radius: var(--radius);
+  background: var(--article-surface);
+  color: var(--article-text);
+  text-decoration: none;
+}
+.article-card:hover {
+  border-color: var(--article-accent);
+}
+.article-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.article-card-desc {
+  font-size: var(--t-sm);
+  color: var(--article-text-sub);
+}
+.article-card-date {
+  font-size: var(--t-xs);
+  color: var(--article-text-sub);
+}
